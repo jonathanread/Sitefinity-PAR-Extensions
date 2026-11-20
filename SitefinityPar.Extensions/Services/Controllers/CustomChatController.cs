@@ -32,8 +32,8 @@ namespace SitefinityWebApp.Services.Controllers
         /// </summary>
         /// <remarks>
         /// Loads the requested search configuration from the account knowledge-box details,
-        /// caching successful responses per knowledge box and configuration for five minutes.
-        /// If its routing is enabled, prediction selects one of its configured destinations;
+        /// caching successful responses per knowledge box and configuration for the configured duration
+        /// (five minutes by default). If its routing is enabled, prediction selects one of its configured destinations;
         /// otherwise the requested configuration is sent directly to base.Chat.
         /// The POST body remains the standard AskRequest; cancellation is handled server-side.
         /// Outbound requests share a bounded connection pool.

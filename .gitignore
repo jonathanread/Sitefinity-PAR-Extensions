@@ -8,7 +8,7 @@
 # Build output and restored dependencies
 **/bin/
 **/obj/
-SitefinityWebApp/packages/
+**/packages/
 
 # Local Sitefinity runtime state and sensitive environment files
 SitefinityWebApp/session-state/
