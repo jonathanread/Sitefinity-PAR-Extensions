@@ -5,7 +5,7 @@ using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace SitefinityWebApp.Services.Chat.Clients
+namespace SitefinityPar.Extensions.Services.Chat.Clients
 {
     internal sealed class AgenticRagHttpClient
     {

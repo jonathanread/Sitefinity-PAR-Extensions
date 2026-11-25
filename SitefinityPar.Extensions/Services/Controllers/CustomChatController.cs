@@ -1,9 +1,9 @@
 using Progress.Sitefinity.AgenticRAGConnector.Clients.Models.Requests;
 using Progress.Sitefinity.AgenticRAGConnector.Configuration;
 using Progress.Sitefinity.AgenticRAGConnector.Controllers;
-using SitefinityWebApp.Services.Chat;
-using SitefinityWebApp.Services.Chat.Clients;
-using SitefinityWebApp.Services.Chat.Models;
+using SitefinityPar.Extensions.Services.Chat;
+using SitefinityPar.Extensions.Services.Chat.Clients;
+using SitefinityPar.Extensions.Services.Chat.Models;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -18,7 +18,7 @@ using System.Web.Http;
 using Telerik.Sitefinity.Abstractions;
 using Telerik.Sitefinity.Configuration;
 
-namespace SitefinityWebApp.Services.Controllers
+namespace SitefinityPar.Extensions.Services.Controllers
 {
     public class CustomChatController : AgenticRagController
     {

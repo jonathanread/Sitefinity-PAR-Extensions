@@ -1,8 +1,8 @@
-using SitefinityWebApp.Services.Chat.Serialization;
+using SitefinityPar.Extensions.Services.Chat.Serialization;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace SitefinityWebApp.Services.Chat.Models
+namespace SitefinityPar.Extensions.Services.Chat.Models
 {
     internal sealed class KnowledgeBoxDetails
     {

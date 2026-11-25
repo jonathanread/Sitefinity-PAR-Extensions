@@ -31,6 +31,14 @@ Configure the Agentic RAG connection in Sitefinity before using the endpoint:
 
 Do not commit service tokens or other credentials to source control. The extension expects an HTTPS Agentic RAG base URL.
 
+### Ingestion field exclusions
+
+The host registers `AgenticRAGExtensionsConfig` during Sitefinity initialization. Deploy both the host and extension assemblies and restart the application, then open **Administration > Settings > Advanced > AgenticRAGExtensions**. Set **Do not ingest in Sitefinity content** to a comma-separated list of destination mapping field names, such as `Categories,Tags`. Names are matched case-insensitively; surrounding whitespace and empty entries are ignored. The default is `Categories,Tags` to preserve the previous builder behavior. Clear the setting to exclude no mappings.
+
+The custom resource data builder applies this list to all knowledge boxes; it does not identify individual boxes. It removes matching destination mappings for the indexing build, not arbitrary fields supplied independently of the mappings. Existing indexed resources may need to be reindexed for changes to take effect.
+
+The previous `Knowledge boxes` collection is no longer supported. Before upgrading an environment with saved per-box entries, record their field lists, remove the old collection using the configuration storage used by that environment, and set the new global field list. If the earlier derived `ExtendedKnowledgeBoxSettings` type was configured in `AgenticRAGConfig.config`, remove its `type:this` and `doNotIngestInSfContent` attributes there as well.
+
 ## Requirements and build
 
 - .NET Framework 4.8 and a compatible Sitefinity installation.

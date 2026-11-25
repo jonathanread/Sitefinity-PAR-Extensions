@@ -2,7 +2,7 @@ using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace SitefinityWebApp.Services.Chat.Serialization
+namespace SitefinityPar.Extensions.Services.Chat.Serialization
 {
     internal sealed class OptionalObjectConverter<T> : JsonConverter<T> where T : class
     {

@@ -1,7 +1,7 @@
 using Progress.Sitefinity.AgenticRAGConnector.Clients.Models.Requests;
-using SitefinityWebApp.Services.Chat.Clients;
-using SitefinityWebApp.Services.Chat.Models;
-using SitefinityWebApp.Services.Chat.Serialization;
+using SitefinityPar.Extensions.Services.Chat.Clients;
+using SitefinityPar.Extensions.Services.Chat.Models;
+using SitefinityPar.Extensions.Services.Chat.Serialization;
 using System;
 using System.IO;
 using System.Net.Http;
@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace SitefinityWebApp.Services.Chat
+namespace SitefinityPar.Extensions.Services.Chat
 {
     internal sealed class PredictionService
     {
