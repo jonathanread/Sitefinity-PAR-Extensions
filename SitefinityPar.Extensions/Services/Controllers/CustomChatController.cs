@@ -4,6 +4,8 @@ using Progress.Sitefinity.AgenticRAGConnector.Controllers;
 using SitefinityPar.Extensions.Services.Chat;
 using SitefinityPar.Extensions.Services.Chat.Clients;
 using SitefinityPar.Extensions.Services.Chat.Models;
+using SitefinityPar.Extensions.Services.Chat.Serialization;
+using Progress.Sitefinity.AgenticRAGConnector.Clients.Models.Query;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -84,6 +86,7 @@ namespace SitefinityPar.Extensions.Services.Controllers
 
             SearchConfiguration routingConfiguration;
             string configurationName;
+            AgenticRAGFilterExpression destinationFilter = null;
             try
             {
                 routingConfiguration = await SearchConfigurations.GetAsync(knowledgeBoxDetailsEndpoint,
@@ -92,6 +95,8 @@ namespace SitefinityPar.Extensions.Services.Controllers
                     ? await Predictions.SelectConfigurationAsync(predictEndpoint, knowledgeBox.KnowledgeBoxToken,
                         request, routingConfiguration, disconnectToken)
                     : request.ConfigurationName;
+                if (routingConfiguration.UseRouting)
+                    destinationFilter = SearchConfigurationFilterParser.Parse(routingConfiguration, configurationName);
             }
             catch (OperationCanceledException) when (!disconnectToken.IsCancellationRequested)
             {
@@ -129,7 +134,7 @@ namespace SitefinityPar.Extensions.Services.Controllers
             if (routingConfiguration.UseRouting)
             {
                 request.RagStrategies = null;
-                request.FilterExpression = null;
+                request.FilterExpression = destinationFilter;
                 request.Prompt = null;
             }
 

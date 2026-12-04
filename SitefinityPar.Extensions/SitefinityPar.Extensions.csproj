@@ -47,7 +47,6 @@
   <ItemGroup>
     <Compile Include="App_Start\CustomChatStartup.cs" />
     <Compile Include="Configuration\AgenticRAGExtensionsConfig.cs" />
-    <Compile Include="Configuration\ExtendedKnowledgeBoxSettings.cs" />
     <Compile Include="CustomAgenticRAGResourceDataBuilder.cs" />
     <Compile Include="Services\Chat\Clients\AgenticRagHttpClient.cs" />
     <Compile Include="Services\Chat\Serialization\ChatJson.cs" />
@@ -62,6 +61,7 @@
     <Compile Include="Services\Chat\PredictionService.cs" />
     <Compile Include="Services\Chat\Models\RoutingRule.cs" />
     <Compile Include="Services\Chat\Models\SearchConfiguration.cs" />
+    <Compile Include="Services\Chat\Serialization\SearchConfigurationFilterParser.cs" />
     <Compile Include="Services\Chat\Serialization\SearchConfigurationParser.cs" />
     <Compile Include="Services\Chat\SearchConfigurationService.cs" />
     <Compile Include="Services\Controllers\CustomChatController.cs" />

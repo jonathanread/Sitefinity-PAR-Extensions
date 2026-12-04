@@ -30,7 +30,11 @@ namespace SitefinityPar.Extensions.Services.Chat.Serialization
             if (selected.Routing?.UseRouting == null)
                 throw new InvalidDataException("The search configuration has invalid routing settings.");
 
-            var result = new SearchConfiguration { UseRouting = selected.Routing.UseRouting.Value };
+            var result = new SearchConfiguration
+            {
+                UseRouting = selected.Routing.UseRouting.Value,
+                Configurations = configurations
+            };
             if (!result.UseRouting) return result;
 
             if (selected.GenerativeAnswer?.UseSystemPrompt == true)
