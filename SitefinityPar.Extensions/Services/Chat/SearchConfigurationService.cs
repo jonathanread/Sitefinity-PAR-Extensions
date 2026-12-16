@@ -1,6 +1,6 @@
-using SitefinityWebApp.Services.Chat.Clients;
-using SitefinityWebApp.Services.Chat.Models;
-using SitefinityWebApp.Services.Chat.Serialization;
+using SitefinityPar.Extensions.Services.Chat.Clients;
+using SitefinityPar.Extensions.Services.Chat.Models;
+using SitefinityPar.Extensions.Services.Chat.Serialization;
 using System;
 using System.Configuration;
 using System.Globalization;
@@ -13,7 +13,7 @@ using Telerik.Microsoft.Practices.EnterpriseLibrary.Caching;
 using Telerik.Microsoft.Practices.EnterpriseLibrary.Caching.Expirations;
 using Telerik.Sitefinity.Services;
 
-namespace SitefinityWebApp.Services.Chat
+namespace SitefinityPar.Extensions.Services.Chat
 {
     internal sealed class SearchConfigurationService
     {

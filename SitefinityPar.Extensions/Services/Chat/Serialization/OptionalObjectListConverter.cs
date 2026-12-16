@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace SitefinityWebApp.Services.Chat.Serialization
+namespace SitefinityPar.Extensions.Services.Chat.Serialization
 {
     internal sealed class OptionalObjectListConverter<T> : JsonConverter<List<T>> where T : class
     {

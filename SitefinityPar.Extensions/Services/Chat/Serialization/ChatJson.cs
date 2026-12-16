@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace SitefinityWebApp.Services.Chat.Serialization
+namespace SitefinityPar.Extensions.Services.Chat.Serialization
 {
     internal static class ChatJson
     {

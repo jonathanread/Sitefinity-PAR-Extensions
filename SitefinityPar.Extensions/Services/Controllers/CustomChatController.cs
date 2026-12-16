@@ -1,9 +1,11 @@
 using Progress.Sitefinity.AgenticRAGConnector.Clients.Models.Requests;
 using Progress.Sitefinity.AgenticRAGConnector.Configuration;
 using Progress.Sitefinity.AgenticRAGConnector.Controllers;
-using SitefinityWebApp.Services.Chat;
-using SitefinityWebApp.Services.Chat.Clients;
-using SitefinityWebApp.Services.Chat.Models;
+using SitefinityPar.Extensions.Services.Chat;
+using SitefinityPar.Extensions.Services.Chat.Clients;
+using SitefinityPar.Extensions.Services.Chat.Models;
+using SitefinityPar.Extensions.Services.Chat.Serialization;
+using Progress.Sitefinity.AgenticRAGConnector.Clients.Models.Query;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -18,7 +20,7 @@ using System.Web.Http;
 using Telerik.Sitefinity.Abstractions;
 using Telerik.Sitefinity.Configuration;
 
-namespace SitefinityWebApp.Services.Controllers
+namespace SitefinityPar.Extensions.Services.Controllers
 {
     public class CustomChatController : AgenticRagController
     {
@@ -84,6 +86,7 @@ namespace SitefinityWebApp.Services.Controllers
 
             SearchConfiguration routingConfiguration;
             string configurationName;
+            AgenticRAGFilterExpression destinationFilter = null;
             try
             {
                 routingConfiguration = await SearchConfigurations.GetAsync(knowledgeBoxDetailsEndpoint,
@@ -92,6 +95,8 @@ namespace SitefinityWebApp.Services.Controllers
                     ? await Predictions.SelectConfigurationAsync(predictEndpoint, knowledgeBox.KnowledgeBoxToken,
                         request, routingConfiguration, disconnectToken)
                     : request.ConfigurationName;
+                if (routingConfiguration.UseRouting)
+                    destinationFilter = SearchConfigurationFilterParser.Parse(routingConfiguration, configurationName);
             }
             catch (OperationCanceledException) when (!disconnectToken.IsCancellationRequested)
             {
@@ -129,7 +134,7 @@ namespace SitefinityWebApp.Services.Controllers
             if (routingConfiguration.UseRouting)
             {
                 request.RagStrategies = null;
-                request.FilterExpression = null;
+                request.FilterExpression = destinationFilter;
                 request.Prompt = null;
             }
 

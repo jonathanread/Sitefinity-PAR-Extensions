@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace SitefinityWebApp.Services.Chat.Models
+namespace SitefinityPar.Extensions.Services.Chat.Models
 {
     internal sealed class SearchConfiguration
     {
@@ -8,5 +8,6 @@ namespace SitefinityWebApp.Services.Chat.Models
         public string GenerativeModel { get; set; }
         public string SystemPrompt { get; set; }
         public List<RoutingRule> Rules { get; } = new List<RoutingRule>();
+        public List<KnowledgeBoxDetails.Configuration> Configurations { get; set; }
     }
 }

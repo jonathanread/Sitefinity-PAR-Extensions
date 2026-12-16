@@ -1,11 +1,11 @@
 using Progress.Sitefinity.AgenticRAGConnector.Clients.Models.Requests;
-using SitefinityWebApp.Services.Chat.Models;
+using SitefinityPar.Extensions.Services.Chat.Models;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace SitefinityWebApp.Services.Chat.Serialization
+namespace SitefinityPar.Extensions.Services.Chat.Serialization
 {
     internal static class PredictionRequestBuilder
     {

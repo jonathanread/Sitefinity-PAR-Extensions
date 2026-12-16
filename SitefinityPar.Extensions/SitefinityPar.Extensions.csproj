@@ -5,7 +5,7 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{6402B6D6-D775-48A5-8C64-827723EA9666}</ProjectGuid>
     <OutputType>Library</OutputType>
-    <RootNamespace>SitefinityWebApp</RootNamespace>
+    <RootNamespace>SitefinityPar.Extensions</RootNamespace>
     <AssemblyName>SitefinityPar.Extensions</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
   </PropertyGroup>
@@ -46,6 +46,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\CustomChatStartup.cs" />
+    <Compile Include="Configuration\AgenticRAGExtensionsConfig.cs" />
+    <Compile Include="CustomAgenticRAGResourceDataBuilder.cs" />
     <Compile Include="Services\Chat\Clients\AgenticRagHttpClient.cs" />
     <Compile Include="Services\Chat\Serialization\ChatJson.cs" />
     <Compile Include="Services\Chat\Models\KnowledgeBoxDetails.cs" />
@@ -59,6 +61,7 @@
     <Compile Include="Services\Chat\PredictionService.cs" />
     <Compile Include="Services\Chat\Models\RoutingRule.cs" />
     <Compile Include="Services\Chat\Models\SearchConfiguration.cs" />
+    <Compile Include="Services\Chat\Serialization\SearchConfigurationFilterParser.cs" />
     <Compile Include="Services\Chat\Serialization\SearchConfigurationParser.cs" />
     <Compile Include="Services\Chat\SearchConfigurationService.cs" />
     <Compile Include="Services\Controllers\CustomChatController.cs" />

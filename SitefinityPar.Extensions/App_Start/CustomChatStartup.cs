@@ -1,9 +1,9 @@
 using System.Web.Http;
 using System.Web.Routing;
 
-[assembly: WebActivatorEx.PostApplicationStartMethod(typeof(SitefinityWebApp.App_Start.CustomChatStartup), "Start")]
+[assembly: WebActivatorEx.PostApplicationStartMethod(typeof(SitefinityPar.Extensions.App_Start.CustomChatStartup), "Start")]
 
-namespace SitefinityWebApp.App_Start
+namespace SitefinityPar.Extensions.App_Start
 {
     public static class CustomChatStartup
     {

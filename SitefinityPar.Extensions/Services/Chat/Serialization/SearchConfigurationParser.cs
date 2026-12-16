@@ -1,10 +1,10 @@
-using SitefinityWebApp.Services.Chat.Models;
+using SitefinityPar.Extensions.Services.Chat.Models;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 
-namespace SitefinityWebApp.Services.Chat.Serialization
+namespace SitefinityPar.Extensions.Services.Chat.Serialization
 {
     internal static class SearchConfigurationParser
     {
@@ -30,7 +30,11 @@ namespace SitefinityWebApp.Services.Chat.Serialization
             if (selected.Routing?.UseRouting == null)
                 throw new InvalidDataException("The search configuration has invalid routing settings.");
 
-            var result = new SearchConfiguration { UseRouting = selected.Routing.UseRouting.Value };
+            var result = new SearchConfiguration
+            {
+                UseRouting = selected.Routing.UseRouting.Value,
+                Configurations = configurations
+            };
             if (!result.UseRouting) return result;
 
             if (selected.GenerativeAnswer?.UseSystemPrompt == true)

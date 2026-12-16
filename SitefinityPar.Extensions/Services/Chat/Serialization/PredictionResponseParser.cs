@@ -1,10 +1,10 @@
-using SitefinityWebApp.Services.Chat.Models;
+using SitefinityPar.Extensions.Services.Chat.Models;
 using System;
 using System.IO;
 using System.Text;
 using System.Text.Json;
 
-namespace SitefinityWebApp.Services.Chat.Serialization
+namespace SitefinityPar.Extensions.Services.Chat.Serialization
 {
     internal static class PredictionResponseParser
     {

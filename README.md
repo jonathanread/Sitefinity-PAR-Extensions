@@ -16,7 +16,9 @@ At application startup, the extension registers these routes:
 - `POST /api/default/AgenticRag/Chat`
 - `/customchat/chat`
 
-The controller accepts the Agentic RAG connector's standard `AskRequest`. It validates the request and configured knowledge box, then loads the requested search configuration from the account's knowledge-box details. Successful configuration responses are cached for the duration configured by `AgenticRAGSearchConfigurationCacheDurationMinutes` in the host application's `Web.config` (default: five minutes). If routing is enabled for that configuration, the extension calls the Agentic RAG prediction endpoint and uses a destination allowed by the routing rules; otherwise, it keeps the requested configuration. The request is then passed to the connector's Sitefinity chat implementation.
+The controller accepts the Agentic RAG connector's standard `AskRequest`. It validates the request and configured knowledge box, then loads the requested search configuration from the account's knowledge-box details. Successful configuration responses are cached for the duration configured by `AgenticRAGSearchConfigurationCacheDurationMinutes` in the host application's `Web.config` (default: five minutes). If routing is enabled for that configuration, the extension calls the Agentic RAG prediction endpoint and uses a destination allowed by the routing rules; otherwise, it keeps the requested configuration. For routed requests, the destination's enabled preselected filter expression is applied before the request is passed to the connector's Sitefinity chat implementation.
+
+The connector supports only certain field filters. Unsupported filter expressions (including paragraph filters, legacy preselected filters, and `created` date filters) are rejected rather than silently ignored. The connector currently supports `modified` date filters, but does not expose a `created` date filter type. Changes to destination filters take effect when the knowledge-box configuration cache expires.
 
 Outbound Agentic RAG requests use the configured knowledge-box service token, are limited to a two-minute timeout, and share a bounded connection pool. The extension also contains the JSON serialization and response parsing used by the configuration and prediction flows.
 
@@ -30,6 +32,14 @@ Configure the Agentic RAG connection in Sitefinity before using the endpoint:
 4. Create the requested search configuration in that knowledge box. Configure routing rules there if prediction-based routing is desired.
 
 Do not commit service tokens or other credentials to source control. The extension expects an HTTPS Agentic RAG base URL.
+
+### Ingestion field exclusions
+
+The host registers `AgenticRAGExtensionsConfig` during Sitefinity initialization. Deploy both the host and extension assemblies and restart the application, then open **Administration > Settings > Advanced > AgenticRAGExtensions**. Set **Do not ingest in Sitefinity content** to a comma-separated list of destination mapping field names, such as `Categories,Tags`. Names are matched case-insensitively; surrounding whitespace and empty entries are ignored. The default is `Categories,Tags` to preserve the previous builder behavior. Clear the setting to exclude no mappings.
+
+The custom resource data builder applies this list to all knowledge boxes; it does not identify individual boxes. It removes matching destination mappings for the indexing build, not arbitrary fields supplied independently of the mappings. Existing indexed resources may need to be reindexed for changes to take effect.
+
+The previous `Knowledge boxes` collection is no longer supported. Before upgrading an environment with saved per-box entries, record their field lists, remove the old collection using the configuration storage used by that environment, and set the new global field list. If the earlier derived `ExtendedKnowledgeBoxSettings` type was configured in `AgenticRAGConfig.config`, remove its `type:this` and `doNotIngestInSfContent` attributes there as well.
 
 ## Requirements and build
 
