@@ -95,8 +95,7 @@ namespace SitefinityPar.Extensions.Services.Controllers
                     ? await Predictions.SelectConfigurationAsync(predictEndpoint, knowledgeBox.KnowledgeBoxToken,
                         request, routingConfiguration, disconnectToken)
                     : request.ConfigurationName;
-                if (routingConfiguration.UseRouting)
-                    destinationFilter = SearchConfigurationFilterParser.Parse(routingConfiguration, configurationName);
+                destinationFilter = SearchConfigurationFilterParser.Parse(routingConfiguration, configurationName);
             }
             catch (OperationCanceledException) when (!disconnectToken.IsCancellationRequested)
             {
@@ -136,6 +135,18 @@ namespace SitefinityPar.Extensions.Services.Controllers
                 request.RagStrategies = null;
                 request.FilterExpression = destinationFilter;
                 request.Prompt = null;
+            }
+            else if (destinationFilter != null)
+            {
+                request.FilterExpression = request.FilterExpression?.FieldFilter == null
+                    ? destinationFilter
+                    : new AgenticRAGFilterExpression
+                    {
+                        FieldFilter = new AgenticRAGBaseFilter
+                        {
+                            And = new List<AgenticRAGBaseFilter> { request.FilterExpression.FieldFilter, destinationFilter.FieldFilter }
+                        }
+                    };
             }
 
             return await base.Chat(request);

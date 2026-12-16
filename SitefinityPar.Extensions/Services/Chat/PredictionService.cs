@@ -37,6 +37,12 @@ namespace SitefinityPar.Extensions.Services.Chat
                     }
                 }
 
+                // Routing rules may leave unmatched questions to the router's own configuration.
+                if (string.Equals(selectedName, request.ConfigurationName, StringComparison.Ordinal))
+                {
+                    return selectedName;
+                }
+
                 throw new InvalidDataException("Prediction returned a destination not allowed by the routing rules.");
             }
         }

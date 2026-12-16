@@ -1218,9 +1218,9 @@
     <Content Include="AdminApp\5b7d6fac4cf820bc.ttf" />
     <Content Include="App_Data\GeoLocation\GeoLite2-City.mmdb" />
     <Content Include="App_Data\Sitefinity\Configuration\AgenticRAGConfig.config" />
-    <Content Include="App_Data\Sitefinity\Configuration\DataConfig.config" />
     <Content Include="App_Data\Sitefinity\Configuration\SecurityConfig.config" />
     <Content Include="App_Data\Sitefinity\Configuration\WebSecurityConfig.config" />
+    <Content Include="App_Data\Sitefinity\Configuration\DataConfig.config" />
     <None Include="packages.config" />
     <Content Include="Sitefinity\ExternalLibraries\LibWebP\libwebp_x86.sflib" />
     <Content Include="Sitefinity\ExternalLibraries\LibWebP\libwebp_x64.sflib" />
