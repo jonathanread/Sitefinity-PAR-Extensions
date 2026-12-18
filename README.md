@@ -16,11 +16,34 @@ At application startup, the extension registers these routes:
 - `POST /api/default/AgenticRag/Chat`
 - `/customchat/chat`
 
-The controller accepts the Agentic RAG connector's standard `AskRequest`. It validates the request and configured knowledge box, then loads the requested search configuration from the account's knowledge-box details. Successful configuration responses are cached for the duration configured by `AgenticRAGSearchConfigurationCacheDurationMinutes` in the host application's `Web.config` (default: five minutes). If routing is enabled for that configuration, the extension calls the Agentic RAG prediction endpoint and uses a destination allowed by the routing rules or the requested router configuration itself; otherwise, it keeps the requested configuration. The answering configuration's saved filter is applied before the request is passed to the connector's Sitefinity chat implementation. For non-routed requests, it is combined with any widget-supplied field filter using AND; for routed requests, it replaces the widget-supplied filter.
+The endpoint accepts the Agentic RAG connector's standard `AskRequest` and processes it in this order:
 
-The connector supports only certain field filters. Unsupported filter expressions (including paragraph filters, legacy preselected filters, and `created` date filters) are rejected rather than silently ignored. The connector currently supports `modified` date filters, but does not expose a `created` date filter type. Changes to destination filters take effect when the knowledge-box configuration cache expires.
+1. Validate the query and knowledge box.
+2. If `configurationName` is nonempty, load the requested search configuration from the account's knowledge-box details. Successful responses are cached per account and knowledge box, so different configuration names share the same response. Each request selects its configuration from that response. The cache duration is set by `AgenticRAGSearchConfigurationCacheDurationMinutes` (default: five minutes). When `configurationName` is empty, skip configuration retrieval and routing.
+3. For a retrieved configuration with routing enabled, call Agentic RAG `predict/chat` using the question, chat history and routing rules. The selected name must match a rule destination or the requested router configuration itself. If routing is disabled, skip prediction and keep the requested configuration.
+4. When a configuration was retrieved, apply its saved filter. Add the current UTC date as additional context, then delegate the request to the connector's `Chat` implementation. Routing uses the original question.
 
-Outbound Agentic RAG requests use the configured knowledge-box service token, are limited to a two-minute timeout, and share a bounded connection pool. The extension also contains the JSON serialization and response parsing used by the configuration and prediction flows.
+### Date context
+
+Immediately before the answering request is delegated, the extension adds a current-date context item in the format `Current date: <weekday>, <month> <day>, <year> (UTC).` The date is read directly from UTC when the answering request is prepared.
+
+For any subject where time is relevant, the instructions ask the model to interpret relative dates, consider source dates and time periods, distinguish past, ongoing, current and upcoming information, and acknowledge relevant uncertainty. They also ask it to respect the requested time frame without excluding relevant information based solely on its date, or imposing a date restriction when time is irrelevant. The context explicitly identifies its date as UTC.
+
+This is LLM guidance, not a date filter: it does not guarantee that retrieved information or answers are current. The added context may affect the generated answer; the earlier routing prediction receives the original question.
+
+### Filters and request preparation
+
+The saved filter is applied whether routing is enabled or disabled. Without routing, a saved field filter is combined with a widget-supplied field filter using AND; if there is no saved filter, the widget filter is left unchanged. With routing, the answering configuration's filter replaces the widget filter, and the request's prompt and RAG strategies are cleared so they do not carry over from the original configuration. This also applies when prediction selects the router configuration itself.
+
+For a search-box configuration, the saved preselected filter expression is used when preselected filters are enabled. For an API configuration without a search-box definition, the saved `filter_expression` is used. The connector supports only certain field filters. Unsupported filter expressions (including paragraph filters, legacy preselected filters, and `created` date filters) are rejected rather than silently ignored. The connector currently supports `modified` date filters, but does not expose a `created` date filter type. Changes to destination filters take effect when the knowledge-box configuration cache expires.
+
+### Implementation and errors
+
+`CustomChatController` coordinates validation, configuration lookup, optional prediction and the final handoff. `ChatEndpoints` validates and builds the knowledge-box and prediction endpoints; `SearchConfigurationService` handles configuration lookup and caching; `PredictionService` selects and validates a destination; and `ChatRequestPreparationService` applies the selected configuration and its filter and adds date context. The serialization helpers build prediction requests and parse configuration, prediction and filter responses.
+
+Invalid requests or missing configurations return HTTP 400. Invalid connection settings return 503; upstream request failures or invalid configuration, routing or prediction responses return 502; and upstream timeouts return 504. Client disconnects cancel the configuration and prediction work. These responses describe failures before delegation; the connector handles the chat response itself.
+
+Outbound configuration and prediction requests use the configured knowledge-box service token, are limited to a two-minute timeout, and share a bounded connection pool.
 
 ## Configuration
 

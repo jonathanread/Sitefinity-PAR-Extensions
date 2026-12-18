@@ -30,7 +30,7 @@ namespace SitefinityPar.Extensions.Services.Chat
             string requestedConfigurationName, CancellationToken cancellationToken)
         {
             var cacheManager = SystemManager.GetCacheManager(CacheManagerInstance.Global);
-            var cacheItemKey = GetCacheKey(endpoint, requestedConfigurationName);
+            var cacheItemKey = GetCacheKey(endpoint);
             var cachedResponse = cacheManager.GetData(cacheItemKey) as string;
             if (cachedResponse != null)
             {
@@ -67,13 +67,12 @@ namespace SitefinityPar.Extensions.Services.Chat
             return TimeSpan.FromMinutes(durationMinutes);
         }
 
-        private static string GetCacheKey(Uri endpoint, string requestedConfigurationName)
+        private static string GetCacheKey(Uri endpoint)
         {
-            var keySource = endpoint.AbsoluteUri + "\n" + requestedConfigurationName;
             using (var sha256 = SHA256.Create())
             {
                 return "CustomChat.SearchConfiguration." +
-                    BitConverter.ToString(sha256.ComputeHash(Encoding.UTF8.GetBytes(keySource))).Replace("-", string.Empty);
+                    BitConverter.ToString(sha256.ComputeHash(Encoding.UTF8.GetBytes(endpoint.AbsoluteUri))).Replace("-", string.Empty);
             }
         }
     }

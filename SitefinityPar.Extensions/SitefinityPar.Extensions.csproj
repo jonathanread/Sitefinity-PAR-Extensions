@@ -48,7 +48,10 @@
     <Compile Include="App_Start\CustomChatStartup.cs" />
     <Compile Include="Configuration\AgenticRAGExtensionsConfig.cs" />
     <Compile Include="CustomAgenticRAGResourceDataBuilder.cs" />
+    <Compile Include="Services\Chat\ChatEndpoints.cs" />
+    <Compile Include="Services\Chat\ChatRequestPreparationService.cs" />
     <Compile Include="Services\Chat\Clients\AgenticRagHttpClient.cs" />
+    <Compile Include="Services\Chat\Models\DatedAskRequest.cs" />
     <Compile Include="Services\Chat\Serialization\ChatJson.cs" />
     <Compile Include="Services\Chat\Models\KnowledgeBoxDetails.cs" />
     <Compile Include="Services\Chat\Serialization\OptionalBooleanConverter.cs" />
